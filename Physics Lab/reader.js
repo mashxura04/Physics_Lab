@@ -33,12 +33,20 @@ window.Reader = (() => {
     const body = el.querySelector('#rd-body');
     const inSec = cur.page >= cur.from && cur.page <= cur.to;
     el.querySelector('#rd-pg').textContent = `Page ${cur.page}` + (inSec ? ` · ${cur.page - cur.from + 1} of ${cur.to - cur.from + 1} in this section` : '');
-    if (!local) {
-      body.innerHTML = `<div class="rd-add"><h3>The book opens in your computer copy</h3><p>Open <b>index.html</b> from the <b>Physics Lab</b> folder on your computer. There the book sits right here, on page ${cur.page}.</p></div>`;
-      return;
-    }
-    // a fresh frame each time, so the browser's PDF viewer jumps to the page
-    body.innerHTML = `<iframe class="rd-pdf" title="Coursebook page ${cur.page}" src="book.pdf#page=${cur.page}&navpanes=0&view=FitH"></iframe>`;
+    hasBook().then(ok => {
+      if (!ok) {
+        body.innerHTML = `<div class="rd-add"><h3>book.pdf is missing</h3><p>Put <b>book.pdf</b> in the same folder as <b>index.html</b>, and the book opens right here, on page ${cur.page}.</p></div>`;
+        return;
+      }
+      // a fresh frame each time, so the browser's PDF viewer jumps to the page
+      body.innerHTML = `<iframe class="rd-pdf" title="Coursebook page ${cur.page}" src="book.pdf#page=${cur.page}&navpanes=0&view=FitH"></iframe>`;
+    });
+  }
+  let bookCheck = null;
+  function hasBook() {
+    if (local) return Promise.resolve(true);
+    if (!bookCheck) bookCheck = fetch('book.pdf', { method: 'HEAD' }).then(r => r.ok && !/text\/html/.test(r.headers.get('content-type') || '')).catch(() => false);
+    return bookCheck;
   }
   addEventListener('keydown', e => { if (el.hidden || /input|textarea/i.test(document.activeElement?.tagName || '')) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
   return { show, hide, isOpen: () => !el.hidden };
