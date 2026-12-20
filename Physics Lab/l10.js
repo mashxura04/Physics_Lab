@@ -1,0 +1,210 @@
+/* Lessons for chapters 30, 31 and P2 */
+window.LES = window.LES || {};
+Object.assign(LES, {
+  '30.1': {
+    hook: 'Slam fast electrons into tungsten and X-rays pour out.',
+    th: ['X-rays are <strong>short-wavelength, high-frequency electromagnetic radiation</strong> (about 10⁻⁸ m to 10⁻¹³ m), beyond ultraviolet. They are effectively the same as γ-rays; the difference is how they are produced.',
+      'X-rays are produced when <strong>fast-moving electrons are decelerated</strong>. In an X-ray tube, a heated filament (the <strong>cathode</strong>) emits electrons, which are accelerated by a high p.d. towards a rotating <strong>anode</strong> made of a hard metal such as <strong>tungsten</strong> (the "target"). Most of their energy becomes heat; a small fraction becomes X-ray photons.',
+      'A whole range of photon energies is produced. The <strong>shortest wavelength</strong> (highest energy) comes from an electron giving <strong>all</strong> its kinetic energy eV to one photon: hc/λ_min = eV.'],
+    f: [['λ_min = hc / eV', 'V = accelerating voltage'], ['Ek = eV', 'kinetic energy of each electron hitting the target']],
+    ex: { q: 'An X-ray tube operates at 100 kV. Find the minimum wavelength of the X-rays.', s: ['Electron energy eV = 1.60 × 10⁻¹⁹ × 100 × 10³ = 1.6 × 10⁻¹⁴ J.', 'λ_min = hc / eV = 6.63 × 10⁻³⁴ × 3.00 × 10⁸ / 1.6 × 10⁻¹⁴.', 'λ_min = 1.2 × 10⁻¹¹ m.'], a: '1.2 × 10⁻¹¹ m' },
+    toon: ['xray', 'shock', 'Electrons crashing into metal…', '…make X-rays (and a LOT of heat).'],
+    mis: 'Thinking all the electron energy becomes X-rays. Most becomes heat — that\'s why the anode rotates.',
+    chk: ['What happens to λ_min if the tube voltage is increased?', 'It decreases (higher-energy photons).'],
+    yt: 'X-ray tube production minimum wavelength'
+  },
+  '30.2': {
+    hook: 'Bones stop X-rays; flesh lets them through. That\'s the whole picture.',
+    th: ['On an X-ray image, <strong>bones look white</strong>: they are good absorbers of X-rays, so little radiation reaches the detector behind them. Soft tissues absorb less, so the detector (film or digital) is blackened more.',
+      '<strong>Attenuation</strong> is the gradual decrease in intensity of an X-ray beam as it passes through matter. (Intensity is power per unit cross-sectional area.)',
+      'For a uniform material: <strong>I = I₀e^(−μx)</strong>, where μ is the <strong>attenuation coefficient</strong> and x the thickness. Bone has a much bigger μ than soft tissue. μ also depends on the energy of the X-ray photons.'],
+    f: [['I = I₀ e^(−μx)', 'I₀ = incident intensity, μ = attenuation coefficient (m⁻¹ or cm⁻¹), x = thickness']],
+    ex: { q: 'An X-ray beam passes through 4.0 cm of a material with μ = 0.50 cm⁻¹. What percentage of the intensity is transmitted?', s: ['μx = 0.50 × 4.0 = 2.0.', 'I / I₀ = e^(−2.0) = 0.135.', '= 13.5% transmitted.'], a: 'About 14%' },
+    toon: ['xray', 'cool', 'My bones show up white!', 'High μ: they absorb the X-rays.'],
+    mis: 'Mixing units: if μ is in cm⁻¹, x must be in cm.',
+    chk: ['Why does bone show up white on an X-ray image?', 'It has a high attenuation coefficient, so few X-rays reach the detector behind it.'],
+    yt: 'X-ray attenuation I = I0 e^-mu x'
+  },
+  '30.3': {
+    hook: 'Less radiation, clearer pictures: intensifiers and contrast media.',
+    th: ['Radiographers have two aims: <strong>reduce the patient\'s exposure</strong> (X-rays are ionising and can cause mutations leading to cancer), and <strong>improve contrast</strong> so different tissues show clearly.',
+      '<strong>Intensifier screens</strong> contain phosphor, which emits visible light when it absorbs X-rays. Each X-ray photon gives several thousand light photons, cutting the exposure needed by a factor of <strong>100 to 500</strong>. <strong>Image intensifiers</strong> (used in real-time <strong>fluoroscopy</strong>) turn X-rays into light, then electrons, then a bright image.',
+      'Contrast depends on the <strong>hardness</strong> (energy) of the X-rays — hard X-rays for bones. To show soft tissues that absorb equally, <strong>contrast media</strong> such as <strong>iodine or barium</strong> (good X-ray absorbers) are used, e.g. a patient swallows a barium meal.'],
+    f: [['exposure ÷ 100–500', 'with intensifier screens']],
+    ex: { q: 'Without an intensifier screen an image needs an exposure of 0.40 s. With a screen that reduces the exposure by a factor of 200, how long is needed?', s: ['New exposure = 0.40 / 200.', '= 0.0020 s.', '= 2.0 ms — a much smaller dose for the patient.'], a: '2.0 ms' },
+    toon: ['xray', 'happy', 'Barium milkshake? Really?', 'It makes your stomach show up on the X-ray!'],
+    mis: 'Thinking contrast media make bones clearer. They are used for SOFT tissues that would otherwise look the same.',
+    chk: ['Name two contrast media.', 'Iodine and barium.'],
+    yt: 'improving X-ray images intensifier contrast media barium'
+  },
+  '30.4': {
+    hook: 'CT scans: X-ray slices from every angle, rebuilt into 3D.',
+    th: ['A normal X-ray image is a <strong>2D shadow</strong>: bones and organs at different depths are superimposed, so it\'s hard to tell, for example, the front ribs from the back ribs.',
+      'In <strong>computerised axial tomography (CT)</strong>, the X-ray tube <strong>rotates around the patient</strong>, taking images of thin <strong>slices</strong> from many different angles.',
+      'A computer combines the data to build up images of each slice, and stacks them into a <strong>3D image</strong>. "Computerised" because a computer controls it; "axial" because the tube rotates around an axis; "tomography" from the Greek tomos, a slice.'],
+    f: [['many 2D slices → 3D image', 'computer reconstruction']],
+    ex: { q: 'Why can a CT scan show a small tumour behind a rib that a normal X-ray misses?', s: ['A normal X-ray adds all the absorption along each line into one 2D shadow, so the rib hides the tumour.', 'CT takes slices from many angles, so each small volume is seen from many directions.', 'The computer can separate the tumour from the rib in 3D.'], a: 'CT separates structures at different depths; a single X-ray superimposes them.' },
+    toon: ['xray', 'cool', 'One X-ray: a flat shadow.', 'Hundreds of slices: full 3D!'],
+    mis: 'Thinking CT uses a different kind of radiation. It uses X-rays, just from many angles.',
+    chk: ['What does "tomography" mean?', 'Imaging in slices (tomos = slice).'],
+    yt: 'how CT scan works computerised axial tomography'
+  },
+  '30.5': {
+    hook: 'Ultrasound: sound too high to hear, safe enough for babies.',
+    th: ['Ultrasound scanning is routinely used to check babies in the womb, with no known harmful side-effects. It also investigates heart problems — the <strong>Doppler effect</strong> measures blood flow — and finds gallstones and kidney stones.',
+      '<strong>Ultrasound</strong> is a longitudinal wave with frequency above <strong>20 kHz</strong> (medical scans use MHz). It is produced and detected by a <strong>transducer</strong> containing a <strong>piezo-electric crystal</strong> such as quartz.',
+      'Apply an alternating voltage and the crystal changes shape, vibrating to produce ultrasound. When returning ultrasound squeezes the crystal, it produces a voltage — so the same crystal both sends and receives.'],
+    f: [['v = fλ', 'speed of sound in soft tissue ≈ 1540 m s⁻¹']],
+    ex: { q: 'A scanner uses 3.5 MHz ultrasound in soft tissue (speed 1540 m s⁻¹). What is its wavelength?', s: ['λ = v / f.', '= 1540 / 3.5 × 10⁶.', '= 4.4 × 10⁻⁴ m (0.44 mm) — small enough to see fine detail.'], a: '0.44 mm' },
+    toon: ['wave', 'happy', 'Beep! I can\'t hear it…', 'Above 20 kHz. Only the scanner can.'],
+    mis: 'Thinking ultrasound is electromagnetic. It is a longitudinal sound wave.',
+    chk: ['What does a piezo-electric crystal do when a voltage is applied?', 'It changes shape (vibrates), producing ultrasound.'],
+    yt: 'ultrasound piezoelectric transducer medical'
+  },
+  '30.6': {
+    hook: 'Echoes at boundaries build the picture — impedance decides how loud they are.',
+    th: ['Ultrasound sent into the body is <strong>partially reflected at each boundary</strong> where the wave speed changes (between different tissues). The echoes are detected and used to build an image.',
+      'How much reflects depends on the <strong>acoustic impedance</strong> of each material: <strong>Z = ρc</strong> (density × speed of sound). The fraction of intensity reflected is <strong>I_R / I₀ = (Z₂ − Z₁)² / (Z₂ + Z₁)²</strong>. A big difference in Z means strong reflection.',
+      'Air has a tiny Z compared with skin, so almost all ultrasound would reflect at an air gap. That\'s why an <strong>impedance-matching gel</strong> is spread between the probe and the skin.'],
+    f: [['Z = ρc', 'Z = acoustic impedance (kg m⁻² s⁻¹)'], ['I_R / I₀ = (Z₂ − Z₁)² / (Z₂ + Z₁)²', 'fraction reflected']],
+    ex: { q: 'Using Z(soft tissue) = 1.63 × 10⁶ and Z(bone) = 6.40 × 10⁶ kg m⁻² s⁻¹, what fraction of ultrasound reflects at a tissue–bone boundary?', s: ['Z₂ − Z₁ = 4.77 × 10⁶; Z₂ + Z₁ = 8.03 × 10⁶.', 'Ratio = 4.77 / 8.03 = 0.594.', 'I_R / I₀ = 0.594² = 0.35 → 35% reflected.'], a: '35%' },
+    toon: ['wave', 'cool', 'Why the cold gel?', 'Without it, air reflects nearly all the ultrasound!'],
+    mis: 'Forgetting to square the ratio (Z₂ − Z₁)/(Z₂ + Z₁).',
+    chk: ['Why is coupling gel needed?', 'Air–skin impedance difference is huge, so without gel nearly all the ultrasound would reflect.'],
+    yt: 'acoustic impedance reflection coefficient ultrasound'
+  },
+  '30.7': {
+    hook: 'A-scan: one line of echoes. B-scan: many lines make a picture.',
+    th: ['<strong>A-scan:</strong> the simplest type. A pulse of ultrasound goes into the body, and the reflected echoes are shown on a screen as a voltage–time graph. The time of each echo gives the <strong>depth</strong> of a boundary: depth = speed × time ÷ 2 (there and back).',
+      'Pulses are short, so the transducer can listen for echoes between them.',
+      '<strong>B-scan:</strong> the transducer is <strong>moved across the body</strong>; sensors record its position and direction. A detailed 2D image of a cross-section is built up from many A-scans, with brightness showing the strength of each echo.'],
+    f: [['depth = v t / 2', 't = echo time (there and back)']],
+    ex: { q: 'An echo returns 65 μs after the pulse is sent. The speed of sound in tissue is 1540 m s⁻¹. How deep is the boundary?', s: ['Distance there and back = vt = 1540 × 65 × 10⁻⁶ = 0.100 m.', 'Depth = 0.100 / 2.', 'Depth = 0.050 m (5.0 cm).'], a: '5.0 cm' },
+    toon: ['wave', 'happy', 'Send a beep, time the echo…', '…halve it: that\'s the depth!'],
+    mis: 'Forgetting to halve: the echo time covers the journey there AND back.',
+    chk: ['What does a B-scan build its image from?', 'Many A-scans taken as the transducer moves across the body.'],
+    yt: 'A scan B scan ultrasound imaging'
+  },
+  '30.8': {
+    hook: 'PET: antimatter inside you, making pairs of gamma rays.',
+    th: ['<strong>Positron Emission Tomography (PET)</strong> is used to investigate, diagnose and monitor cancers, heart disease, gastrointestinal disorders and brain function. Unlike CT and ultrasound (which show structure), it shows <strong>how the body is working</strong>.',
+      'A <strong>radioactive tracer</strong> — often <strong>fluorodeoxyglucose (FDG)</strong>, containing a β⁺ emitter — is injected and collects where cells are very active. Each emitted <strong>positron</strong> travels less than a millimetre before meeting an electron. They <strong>annihilate</strong>: their mass becomes energy as <strong>two γ-ray photons moving in opposite directions</strong>.',
+      'Opposite directions are needed to conserve <strong>momentum</strong>; mass–energy is conserved too. Detectors around the patient pick up the pairs, and a computer works out where they came from. (Suitable radioisotopes are made using a cyclotron, which uses circular motion in a magnetic field.)'],
+    f: [['E = mₑc²', 'energy of each annihilation photon (≈ 0.51 MeV)'], ['E = hf, p = E/c', 'photon energy and momentum']],
+    ex: { q: 'An electron and a positron (each 9.11 × 10⁻³¹ kg) annihilate at rest. Find the energy and wavelength of each γ-photon.', s: ['Each photon gets the energy of one particle\'s mass: E = mc² = 9.11 × 10⁻³¹ × (3.00 × 10⁸)² = 8.2 × 10⁻¹⁴ J (≈ 0.51 MeV).', 'λ = hc / E = 6.63 × 10⁻³⁴ × 3.00 × 10⁸ / 8.2 × 10⁻¹⁴.', 'λ = 2.4 × 10⁻¹² m.'], a: '8.2 × 10⁻¹⁴ J each; λ = 2.4 × 10⁻¹² m' },
+    toon: ['atom', 'shock', 'A positron met an electron…', '…and they turned into two gamma rays. Back to back!'],
+    mis: 'Saying the two photons go in the same direction. They go in opposite directions to conserve momentum.',
+    chk: ['Why are two photons produced, not one?', 'To conserve momentum (total momentum was ~zero).'],
+    yt: 'PET scan positron annihilation explained'
+  },
+
+  '31.1': {
+    hook: 'To measure the distance to a galaxy, find a star whose true brightness you know.',
+    th: ['The stars in the night sky differ in brightness and colour, and they are at different distances and give out different powers. So <strong>how bright a star looks</strong> doesn\'t tell you how far away it is.',
+      '<strong>Luminosity L</strong> is the total radiant power a star emits, in watts.',
+      'A <strong>standard candle</strong> is an astronomical object of <strong>known luminosity</strong>. Compare its known luminosity with how bright it appears, and you get its distance. Two well-known types: <strong>Cepheid variable stars</strong> (in 1908 Henrietta Leavitt found their brightness varies periodically, linked to their luminosity) and <strong>Type 1a supernovae</strong>.'],
+    f: [['standard candle: L known', 'measure apparent brightness → distance']],
+    ex: { q: 'Two Cepheid variables pulse with the same period, so they have the same luminosity. Star B appears 4 times fainter than star A. How do their distances compare?', s: ['Observed brightness ∝ 1/d² (inverse square law).', 'B is 4 times fainter → d² is 4 times bigger.', 'So B is 2 times further away than A.'], a: 'Star B is twice as far away.' },
+    toon: ['star', 'think', 'I look dim… am I small or just far away?', 'If you\'re a standard candle, we can tell!'],
+    mis: 'Assuming dimmer stars are always further away. They might just have a lower luminosity.',
+    chk: ['Name two kinds of standard candle.', 'Cepheid variable stars and Type 1a supernovae.'],
+    yt: 'standard candles Cepheid variables Henrietta Leavitt'
+  },
+  '31.2': {
+    hook: 'A star\'s power spreads over a growing sphere: F = L / 4πd².',
+    th: ['Distances in space are enormous: the second-nearest star, Proxima Centauri, is 4.0 × 10¹⁶ m away. Astronomers often use the <strong>light-year</strong> — the distance light travels in a vacuum in one year (about 9.46 × 10¹⁵ m).',
+      'What we measure on Earth is the <strong>radiant flux intensity F</strong>: the radiant power passing normally through a surface per unit area (W m⁻²).',
+      'A star\'s luminosity L spreads out over a sphere of area 4πd², so <strong>F = L / (4πd²)</strong> — an inverse square law. Knowing L (from a standard candle) and measuring F gives the distance d.'],
+    f: [['F = L / 4πd²', 'F = radiant flux intensity (W m⁻²), L = luminosity (W), d = distance (m)']],
+    ex: { q: 'The Sun\'s luminosity is 3.85 × 10²⁶ W and it is 1.5 × 10¹¹ m away. Find the radiant flux intensity at Earth.', s: ['F = L / 4πd².', '= 3.85 × 10²⁶ / (4π × (1.5 × 10¹¹)²).', '= 3.85 × 10²⁶ / 2.83 × 10²³ = 1360 W m⁻².'], a: '≈ 1360 W m⁻²' },
+    toon: ['sun', 'cool', 'I shine 3.85 × 10²⁶ watts…', '…but by Earth it\'s spread to 1360 W per m².'],
+    mis: 'Using 2πd² or πd². Light spreads over a full sphere: 4πd².',
+    chk: ['How many light-years away is Proxima Centauri (4.0 × 10¹⁶ m)?', 'About 4.2 light-years.'],
+    yt: 'luminosity radiant flux intensity inverse square law stars'
+  },
+  '31.3': {
+    hook: 'Colour gives temperature; temperature + luminosity gives size.',
+    th: ['Stars are too far away to see as discs, so their sizes must be calculated.',
+      '<strong>Wien\'s displacement law:</strong> λ_max T = constant = 2.9 × 10⁻³ m K. Hotter objects have their peak intensity at shorter wavelengths. The Sun (5800 K) peaks at about 500 nm; cooler stars look red, hotter ones blue-white.',
+      '<strong>Stefan–Boltzmann law:</strong> L = 4πσr²T⁴, where σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴. Find T from Wien\'s law and L from a standard candle, then solve for the <strong>radius r</strong>.'],
+    f: [['λ_max T = 2.9 × 10⁻³ m K', 'Wien\'s displacement law'], ['L = 4πσr²T⁴', 'Stefan–Boltzmann law, σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴']],
+    ex: { q: 'A red star has surface temperature 3500 K and luminosity 4.0 × 10²⁹ W. Find its peak wavelength and radius.', s: ['λ_max = 2.9 × 10⁻³ / 3500 = 8.3 × 10⁻⁷ m (red/infrared).', 'r² = L / (4πσT⁴) = 4.0 × 10²⁹ / (4π × 5.67 × 10⁻⁸ × 3500⁴) = 3.7 × 10²¹ m².', 'r = 6.1 × 10¹⁰ m — about 90 times the Sun\'s radius: a red giant!'], a: 'λ_max = 830 nm; r ≈ 6.1 × 10¹⁰ m' },
+    toon: ['star', 'cool', 'I\'m cool and red but HUGE.', 'Big surface area: massive luminosity.'],
+    mis: 'Forgetting to raise T to the fourth power, or using °C instead of kelvin.',
+    chk: ['Which is hotter: a blue star or a red star?', 'A blue star.'],
+    yt: 'Wien displacement law Stefan Boltzmann law stellar radius'
+  },
+  '31.4': {
+    hook: 'Galaxies are rushing apart — the further, the faster. The Universe is expanding.',
+    th: ['The <strong>Big Bang theory</strong>: the Universe evolved from an extremely hot, dense state about 13.8 billion years ago, and the fabric of space has been expanding ever since.',
+      'Light from distant galaxies is <strong>redshifted</strong>: spectral lines appear at longer wavelengths because the galaxies are receding. Δλ/λ ≈ Δf/f ≈ v/c gives the <strong>recession speed v</strong>.',
+      '<strong>Hubble\'s law:</strong> the recession speed of a galaxy is directly proportional to its distance: <strong>v = H₀d</strong>. Redshift of distant galaxies is evidence for the Big Bang. Radiation also arrives from every direction peaking at about 1 mm (microwaves), corresponding to a temperature of about 3 K — the cooled glow of the early Universe.'],
+    f: [['Δλ / λ ≈ Δf / f ≈ v / c', 'Doppler redshift'], ['v = H₀d', 'Hubble\'s law (H₀ in s⁻¹ if v in m s⁻¹, d in m)']],
+    ex: { q: 'A hydrogen line normally at 656 nm is observed at 669 nm in a galaxy\'s light. Find its recession speed and (with H₀ ≈ 2.3 × 10⁻¹⁸ s⁻¹) its distance.', s: ['Δλ = 669 − 656 = 13 nm; v = c Δλ / λ = 3.00 × 10⁸ × 13 / 656 = 5.9 × 10⁶ m s⁻¹.', 'd = v / H₀ = 5.9 × 10⁶ / 2.3 × 10⁻¹⁸.', 'd = 2.6 × 10²⁴ m.'], a: 'v ≈ 5.9 × 10⁶ m s⁻¹; d ≈ 2.6 × 10²⁴ m' },
+    toon: ['star', 'shock', 'Every galaxy is running away from us!', 'Space itself is stretching. Hubble\'s law.'],
+    mis: 'Thinking redshift means the galaxy looks red. It means its lines are shifted to longer wavelengths.',
+    chk: ['If galaxy B is twice as far as galaxy A, how do their recession speeds compare?', 'B recedes twice as fast (v ∝ d).'],
+    yt: 'Hubble law redshift expanding universe'
+  },
+
+  'P2.1': {
+    hook: 'A Level practicals: plan it yourself, then analyse and judge your results.',
+    th: ['Second-year practical work builds on P1. You will be tested on two key areas: <strong>planning</strong> experiments, and <strong>analysing and evaluating</strong> results, including the conclusions you can draw.',
+      'Experimental work matters because physics theories must always be tested against evidence.',
+      'Planning means designing an investigation from a scenario; analysis means turning data into a straight-line graph, finding constants with uncertainties, and judging whether a hypothesis is supported.'],
+    f: [['plan → measure → analyse → conclude → evaluate', '']],
+    ex: { q: 'List the main stages of an A Level practical investigation.', s: ['Plan: identify variables, method, measurements, safety.', 'Analyse: rearrange into y = mx + c, plot with error bars, find gradient and intercept with uncertainties.', 'Conclude and evaluate: does the data support the relationship? What limited the accuracy?'], a: 'Plan → analyse → conclude/evaluate.' },
+    toon: ['graph', 'cool', 'Paper 5: no lab, just planning and analysis.', 'Think like a scientist!'],
+    mis: 'Treating planning as just "list the apparatus". You need method, measurements, analysis and safety.',
+    chk: ['What are the two key areas assessed in A Level practical skills?', 'Planning, and analysis/evaluation.'],
+    yt: 'Cambridge A level physics paper 5 planning analysis'
+  },
+  'P2.2': {
+    hook: 'Planning an experiment: variables first, then everything else.',
+    th: ['Planning questions give you a <strong>scenario</strong>, sometimes a relationship to test, and sometimes particular apparatus. First, <strong>identify the variables</strong>: <strong>independent</strong> (what you change), <strong>dependent</strong> (what you measure), and <strong>controlled</strong> (what you keep the same).',
+      'Then describe the <strong>procedure</strong> (with a labelled diagram), the <strong>measurements</strong> to be taken and <strong>how</strong> to take them (name the instruments), and how variables are kept constant.',
+      'Explain how the data will be <strong>analysed</strong> (which graph, how the result comes from the gradient or intercept), and add extra detail: ways to get large changes in the dependent variable, a risk assessment and a relevant <strong>safety precaution</strong>.'],
+    f: [['independent → x-axis; dependent → y-axis', 'controlled: kept constant']],
+    ex: { q: 'Plan how to find whether the period T of a mass on a spring depends on the mass m, as T = 2π√(m/k).', s: ['Independent: m (add slotted masses). Dependent: T (time 20 oscillations with a stopwatch, ÷ 20). Controlled: same spring, small amplitude.', 'Analysis: T² = (4π²/k) m, so plot T² against m — a straight line through the origin; k = 4π² / gradient.', 'Safety: a sand tray or cushion under the masses in case they fall.'], a: 'Vary m, time many oscillations, plot T² vs m, k = 4π²/gradient.' },
+    toon: ['spring', 'think', 'What do I change? What do I measure?', 'Variables first, then the rest.'],
+    mis: 'Forgetting to say HOW each measurement is made (which instrument, how many repeats).',
+    chk: ['What is a control variable?', 'A variable kept constant so it doesn\'t affect the result.'],
+    yt: 'planning question A level physics variables method safety'
+  },
+  'P2.3': {
+    hook: 'Turn curves into straight lines with logs.',
+    th: ['Describe how the data leads to a conclusion and give any derived quantities. Start by rearranging the expected relationship into the straight-line form <strong>y = mx + c</strong>.',
+      'For <strong>y = axⁿ</strong>, take logs: lg y = n lg x + lg a. Plot <strong>lg y against lg x</strong>: gradient = n, intercept = lg a. For <strong>y = ae^(kx)</strong>, take natural logs: ln y = kx + ln a. Plot <strong>ln y against x</strong>: gradient = k, intercept = ln a.',
+      'Calculate derived quantities with correct <strong>units</strong> and an appropriate number of <strong>significant figures</strong>.'],
+    f: [['lg y = n lg x + lg a', 'for y = axⁿ'], ['ln y = kx + ln a', 'for y = ae^(kx)']],
+    ex: { q: 'Data fits y = axⁿ. On a graph of lg y against lg x, the line passes through (0.30, 0.90) and (1.00, 2.30). Find n and a.', s: ['Gradient n = (2.30 − 0.90) / (1.00 − 0.30) = 1.40 / 0.70 = 2.0.', 'Intercept: lg a = 0.90 − 2.0 × 0.30 = 0.30.', 'a = 10^0.30 = 2.0. So y = 2.0x².'], a: 'n = 2.0, a = 2.0' },
+    toon: ['graph', 'happy', 'A curve became a straight line!', 'Logs: the analyst\'s superpower.'],
+    mis: 'Reading a from the intercept directly. The intercept is lg a (or ln a) — undo the log.',
+    chk: ['To find k in y = ae^(kx), what do you plot?', 'ln y against x (gradient = k).'],
+    yt: 'logarithmic graphs lg y lg x ln y x A level physics'
+  },
+  'P2.4': {
+    hook: 'Error bars, best and worst lines: how sure is your gradient?',
+    th: ['Every result should include an <strong>absolute uncertainty</strong>, e.g. a 100 m time of (12.1 ± 0.2) s, or a <strong>percentage uncertainty</strong>: 12.1 s ± 1.7% (or ± 2%). Combine uncertainties as in P1.',
+      'Show uncertainties on graphs with <strong>error bars</strong> — a line through each point covering ± its uncertainty.',
+      'Draw the <strong>best-fit line</strong>, then the <strong>worst acceptable line</strong>: the steepest or shallowest line that still passes through all the error bars. The <strong>uncertainty in the gradient</strong> is the difference between the two gradients (and similarly for the intercept).'],
+    f: [['Δm = |m_best − m_worst|', 'uncertainty in the gradient'], ['% uncertainty = Δm / m × 100%', '']],
+    ex: { q: 'A best-fit line has gradient 1.60 cm N⁻¹ and the worst acceptable line has gradient 1.80 cm N⁻¹. State the gradient with its uncertainty.', s: ['Δm = |1.60 − 1.80| = 0.20 cm N⁻¹.', 'Percentage uncertainty = 0.20 / 1.60 × 100% = 12.5%.', 'Result: (1.6 ± 0.2) cm N⁻¹.'], a: '(1.6 ± 0.2) cm N⁻¹' },
+    toon: ['graph', 'cool', 'Best line and worst line…', '…the gap between them is your uncertainty.'],
+    mis: 'Drawing a worst line that misses some error bars. It must pass through ALL of them.',
+    chk: ['How do you find the uncertainty in a gradient?', 'Difference between the gradients of the best-fit and worst acceptable lines.'],
+    yt: 'error bars best fit worst acceptable line gradient uncertainty'
+  },
+  'P2.5': {
+    hook: 'Does your data support the hypothesis? Let the error bars decide.',
+    th: ['State the final result with its uncertainty — e.g. the extension per unit load of a spring is (1.6 ± 0.2) cm N⁻¹.',
+      'If the hypothesis is "extension is proportional to load", it is <strong>supported</strong> if a straight line can be drawn <strong>through the origin</strong> and through <strong>all the error bars</strong>. If not, the data does not support it.',
+      'Compare with an accepted value where there is one: is it within your uncertainty range? Then <strong>evaluate</strong>: identify the main sources of uncertainty and limitations, and suggest specific improvements.'],
+    f: [['accepted value within result ± uncertainty?', '→ consistent']],
+    ex: { q: 'A pendulum experiment gives g = (9.6 ± 0.3) m s⁻². The accepted value is 9.81 m s⁻². Is the result consistent?', s: ['Range of the result: 9.6 − 0.3 = 9.3 to 9.6 + 0.3 = 9.9 m s⁻².', '9.81 lies inside 9.3–9.9.', 'So the result is consistent with the accepted value.'], a: 'Yes — 9.81 lies within (9.6 ± 0.3) m s⁻².' },
+    toon: ['graph', 'happy', 'My line goes through every error bar AND the origin!', 'Hypothesis supported. Nice work.'],
+    mis: 'Saying a result "proves" a hypothesis. Data can support it (or not) within its uncertainty.',
+    chk: ['When does a graph support y ∝ x?', 'When a straight line through the origin passes through all the error bars.'],
+    yt: 'conclusions evaluation A level physics practical'
+  }
+});

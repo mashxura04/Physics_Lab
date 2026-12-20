@@ -1,0 +1,8 @@
+Physics Lab, with your coursebook built in
+
+1. Unzip this whole folder (Right-click the zip > Extract All). Do not open files from inside the zip.
+2. Open index.html (double-click it). It opens in your browser.
+3. On any chapter, press the book button next to a section (for example "p.15" next to 1.1 Speed).
+   The book opens on the right at that page.
+
+Keep book.pdf in the same folder as index.html, or the book cannot open.
