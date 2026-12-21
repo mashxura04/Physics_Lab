@@ -4,12 +4,12 @@ window.Reader = (() => {
   const local = location.protocol === 'file:';
   // phones and tablets often can't show a PDF inside a page, so there we draw the page ourselves with pdf.js
   const PDFJS = window.PDFJS_BASE || 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
-  const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const useCanvas = !local && (window.FORCE_CANVAS || iOS || navigator.pdfViewerEnabled === false || /Android|Mobi/i.test(navigator.userAgent));
+  // on any website, draw just the page needed: much faster than handing a whole PDF to the browser's viewer
+  const useCanvas = !local;
   let libP = null; const docs = {}; let zoom = 1, task = null;
   const script = src => new Promise((res, rej) => { const t = document.createElement('script'); t.src = src; t.onload = res; t.onerror = rej; document.head.appendChild(t); });
   const lib = () => libP || (libP = script(PDFJS + 'pdf.min.js').then(() => script(PDFJS + 'pdf.worker.min.js')).then(() => { pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.js'; return pdfjsLib; }));
-  const getDoc = url => docs[url] || (docs[url] = lib().then(L => L.getDocument(url).promise).catch(e => { delete docs[url]; throw e; }));
+  const getDoc = url => docs[url] || (docs[url] = lib().then(L => L.getDocument({ url, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144 }).promise).catch(e => { delete docs[url]; throw e; }));
   let cur = { key: null, from: 1, to: 1, page: 1 };
   // the book is split into one small PDF per chapter (book/ch-<id>.pdf) so each opens fast
   const CH = {"1":[13,37],"2":[38,81],"3":[82,110],"4":[111,136],"5":[137,163],"6":[164,191],"7":[192,218],"8":[219,245],"9":[246,267],"10":[268,287],"11":[288,306],"12":[307,337],"13":[338,365],"14":[366,385],"15":[386,415],"P1":[416,450],"16":[451,473],"17":[474,498],"18":[499,539],"19":[540,567],"20":[568,591],"21":[592,610],"22":[611,634],"23":[635,661],"24":[662,689],"25":[690,711],"26":[712,737],"27":[738,759],"28":[760,797],"29":[798,825],"30":[826,858],"31":[859,877],"P2":[878,907]};
@@ -103,5 +103,12 @@ window.Reader = (() => {
   }
   let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (useCanvas && !el.hidden) render(); }, 250); });
   addEventListener('keydown', e => { if (el.hidden || /input|textarea/i.test(document.activeElement?.tagName || '')) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
-  return { show, hide, isOpen: () => !el.hidden };
+  function warm(k) {
+    if (!useCanvas || !BOOK[k]) return;
+    const part = partFor(BOOK[k].p); if (!part) return;
+    const url = `book/ch-${part.c.toLowerCase()}.pdf`;
+    hasFile(url).then(ok => getDoc(ok ? url : 'book.pdf')).catch(() => { });
+  }
+  const prep = () => { if (useCanvas) (window.requestIdleCallback || setTimeout)(() => lib().catch(() => { libP = null; }), { timeout: 2000 }); };
+  return { show, hide, warm, prep, isOpen: () => !el.hidden };
 })();
