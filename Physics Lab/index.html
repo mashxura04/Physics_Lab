@@ -237,13 +237,12 @@ body.rd-drag{cursor:col-resize;user-select:none}body.rd-drag .rd-pdf{pointer-eve
 .bchip button{white-space:nowrap;flex:none;background:#ffffffe6;color:#1b1640;border:0;padding:5px 10px;font-weight:600;font-size:13px;min-height:34px;cursor:pointer;border-radius:0 8px 8px 0}
 .bchip button:hover{background:#fff}
 .rd-pdf{width:100%;height:100%;border:0;background:#fff}.rd-body:has(.rd-pdf){padding:0}
-.tg{display:flex;align-items:center;gap:14px;margin-top:14px;background:#fffbea;color:#1b1640;border:3px solid #1b1640;border-radius:20px;padding:10px 16px 10px 10px;text-decoration:none;box-shadow:5px 5px 0 #1b1640;transition:transform .15s,box-shadow .15s}
-.tg:hover,.tg:focus-visible{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:8px 8px 0 #1b1640}
-.tg:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #1b1640}
-.tg svg{width:112px;flex:none}
-.tg-text{display:flex;flex-direction:column;gap:3px;font-size:15px;line-height:1.4}
-.tg-text b{font-family:"Space Grotesk";font-size:19px}
-.tg-text em{font-style:normal;font-weight:700;align-self:flex-start;background:#2bb3ff;color:#06203a;border:2px solid #1b1640;border-radius:99px;padding:4px 12px;margin-top:4px}
+.tg{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;margin:12px auto 0;background:#fffbea;color:#1b1640;border:2.5px solid #1b1640;border-radius:99px;padding:5px 14px 5px 5px;text-decoration:none;font-size:15px;box-shadow:3px 3px 0 #1b1640;transition:transform .15s,box-shadow .15s}
+.tg:hover,.tg:focus-visible{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:5px 5px 0 #1b1640}
+.tg:hover .tg-plane{transform:translate(4px,-4px) rotate(-8deg)}
+.tg:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1b1640}
+.tg svg{width:40px;height:40px;flex:none}.tg .tg-plane{width:24px;height:24px;transition:transform .2s}
+.tg b{font-family:"Space Grotesk"}
 @media (prefers-reduced-motion:reduce){.tg{transition:none}}
 </style>
 <aside id="reader" hidden aria-label="Coursebook reader"></aside>
