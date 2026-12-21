@@ -89,7 +89,7 @@ footer{margin-top:50px;background:var(--deep);color:#d9d5ff;padding:26px 0;font-
 @media(max-width:760px){.chead .wrap{grid-template-columns:1fr}}
 /* when the book squeezes the page, stack the header and shrink the big title */
 main{container-type:inline-size}
-@container (max-width:760px){.chead .wrap{grid-template-columns:1fr}.chead h1{font-size:34px}}
+@container (max-width:760px){.chead .wrap{grid-template-columns:1fr}.chead h1{font-size:34px}.chead .wrap>div:last-child{max-width:440px;width:100%}}
 .tabs{position:sticky;top:60px;z-index:10;background:var(--bg);border-bottom:1.5px solid var(--line)}
 .tabs .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto}
 .tabs button{flex:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;min-height:40px;font-weight:600;font-size:14.5px}
@@ -206,13 +206,13 @@ main{container-type:inline-size}
 <style>
 #reader{position:fixed;z-index:30;background:var(--card);display:flex;flex-direction:column;border-left:2px solid var(--ink)}
 #reader[hidden]{display:none}
-@media(min-width:1100px){#reader{top:60px;right:0;bottom:0;width:var(--rdw,46vw)}body.rd-open main,body.rd-open footer{margin-right:var(--rdw,46vw)}
+@media(min-width:900px){#reader{top:60px;right:0;bottom:0;width:var(--rdw,46vw)}body.rd-open main,body.rd-open footer{margin-right:var(--rdw,46vw)}
 .rd-grip{position:absolute;left:-7px;top:0;bottom:0;width:14px;cursor:col-resize;z-index:2;display:flex;align-items:center;justify-content:center;touch-action:none}
 .rd-grip::after{content:'';width:6px;height:56px;border-radius:6px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
 .rd-grip:hover::after,.rd-grip:focus-visible::after,body.rd-drag .rd-grip::after{background:var(--coral)}
 body.rd-drag{cursor:col-resize;user-select:none}body.rd-drag .rd-pdf{pointer-events:none}}
-@media(max-width:1099px){.rd-grip,#rd-wide{display:none}}
-@media(max-width:1099px){#reader{inset:0;z-index:60;border:0}}
+@media(max-width:899px){.rd-grip,#rd-wide,#rd-half{display:none}}
+@media(max-width:899px){#reader{inset:0;z-index:60;border:0}}
 .rd-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--deep);color:#fff}
 .rd-head small{display:block;color:#d9d5ff;font-size:12.5px}.rd-head b{font-family:"Space Grotesk";font-size:17px}
 .rd-tools{display:flex;gap:6px;flex:none}
@@ -244,6 +244,9 @@ body.rd-drag{cursor:col-resize;user-select:none}body.rd-drag .rd-pdf{pointer-eve
 .tg svg{width:40px;height:40px;flex:none}.tg .tg-plane{width:24px;height:24px;transition:transform .2s}
 .tg b{font-family:"Space Grotesk"}
 @media (prefers-reduced-motion:reduce){.tg{transition:none}}
+.rd-canvas{display:block;margin:0 auto;background:#fff;box-shadow:0 4px 18px #0003}
+.rd-body:has(.rd-canvas){padding:10px;overflow:auto;-webkit-overflow-scrolling:touch}
+.rd-zoom{display:flex;gap:6px}
 </style>
 <aside id="reader" hidden aria-label="Coursebook reader"></aside>
 
@@ -253,8 +256,8 @@ body.rd-drag{cursor:col-resize;user-select:none}body.rd-drag .rd-pdf{pointer-eve
 .lhead h1{font-size:clamp(30px,4.6vw,46px)}
 .hook{font-size:19px;font-weight:600;max-width:52ch;margin:0 0 14px}
 .lprog{display:flex;flex-wrap:wrap;gap:6px}
-.lprog a{width:22px;height:10px;border-radius:9px;background:#00000030}
-.lprog a.done{background:#ffffffb0}.lprog a.on{outline:2.5px solid currentColor;outline-offset:2px}
+.lprog{gap:2px}.lprog a{width:26px;height:26px;padding:8px 2px;border-radius:9px;background:#00000030;background-clip:content-box}
+.lprog a.done{background-color:#ffffffb0}.lprog a.on{outline:2.5px solid currentColor;outline-offset:2px}
 .lesson section{padding:26px 0 4px;max-width:860px}
 .lesson h2{font-size:clamp(22px,2.6vw,28px)}
 .lesson p{font-size:17px;margin:0 0 12px}
