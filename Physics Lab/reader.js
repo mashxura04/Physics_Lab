@@ -9,13 +9,35 @@ window.Reader = (() => {
 
   function shell() {
     el.innerHTML = `<div class="rd-head"><div><small id="rd-sub">Coursebook</small><b id="rd-title">Book</b></div>
-      <div class="rd-tools"><button id="rd-x" aria-label="Close the book">×</button></div></div>
+      <div class="rd-tools"><button id="rd-wide" aria-label="Make the book wider" title="Wider book">⇤</button><button id="rd-half" aria-label="Split the screen in half" title="Half and half">◫</button><button id="rd-x" aria-label="Close the book">×</button></div></div>
+      <div class="rd-grip" id="rd-grip" role="separator" aria-orientation="vertical" aria-label="Drag to resize the book" tabindex="0"></div>
       <div class="rd-body" id="rd-body"></div>
       <div class="rd-foot"><button id="rd-prev">← Page</button><span id="rd-pg"></span><button id="rd-next">Page →</button></div>`;
     el.querySelector('#rd-x').onclick = hide;
+    el.querySelector('#rd-wide').onclick = () => setW(innerWidth * 0.75);
+    el.querySelector('#rd-half').onclick = () => setW(innerWidth * 0.5);
+    const grip = el.querySelector('#rd-grip');
+    grip.addEventListener('pointerdown', e => {
+      e.preventDefault(); grip.setPointerCapture(e.pointerId); document.body.classList.add('rd-drag');
+      const move = ev => setW(innerWidth - ev.clientX, true);
+      const up = () => { grip.removeEventListener('pointermove', move); document.body.classList.remove('rd-drag'); save(); };
+      grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up, { once: true }); grip.addEventListener('pointercancel', up, { once: true });
+    });
+    grip.addEventListener('dblclick', () => setW(innerWidth * 0.5));
+    grip.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') setW(curW() + 40); if (e.key === 'ArrowRight') setW(curW() - 40); });
     el.querySelector('#rd-prev').onclick = () => go(-1);
     el.querySelector('#rd-next').onclick = () => go(1);
   }
+  // resizable split: the book's width is kept as a share of the window, remembered in this browser
+  let share = 0.46; try { const v = parseFloat(localStorage.getItem('pl:rdw')); if (v > 0.15 && v < 0.9) share = v; } catch (e) { }
+  const curW = () => share * innerWidth;
+  function setW(px, dragging) {
+    share = Math.min(innerWidth - 320, Math.max(320, px)) / innerWidth;
+    document.documentElement.style.setProperty('--rdw', (share * 100).toFixed(2) + 'vw');
+    if (!dragging) save();
+  }
+  function save() { try { localStorage.setItem('pl:rdw', share); } catch (e) { } }
+  document.documentElement.style.setProperty('--rdw', (share * 100).toFixed(2) + 'vw');
   function rangeFor(k) {
     const keys = window.ALLSECS || Object.keys(BOOK); const i = keys.indexOf(k);
     const from = BOOK[k].p;
