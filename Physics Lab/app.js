@@ -20,6 +20,18 @@
     ${C.say(236, 40, "Physics is just the universe's rulebook. Let's read it!", { n: 20 })}
   </svg>`;
 
+  // contact card: Quarky sends a paper plane to rara's Telegram
+  const tgCard = () => `<a class="tg" href="https://t.me/vyrrae" target="_blank" rel="noopener" aria-label="Message rara on Telegram, @vyrrae (opens Telegram)">
+    <svg viewBox="0 0 150 120" aria-hidden="true">
+      <circle cx="75" cy="64" r="52" fill="#2a2470"/>
+      <path d="M44 66 Q66 22 106 32" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+      <g transform="translate(104 18) rotate(-12)"><path d="M0 14 L30 0 L22 30 L14 20 Z" fill="#2bb3ff" stroke="#1b1640" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 20 L30 0" stroke="#1b1640" stroke-width="2"/></g>
+      ${C.star(22, 30, 6, '#ffd84d')}${C.star(130, 92, 5, '#ff7ac8')}
+      <g transform="translate(-4 -6)">${C.guy(70, 78, { c: '#ff5a4e', s: 1.35, mood: 'happy' })}</g>
+    </svg>
+    <span class="tg-text"><b>Got a question? Say hi!</b><span>Feel completely free to reach out about the program, physics, anything you like.</span><em>✈ @vyrrae on Telegram</em></span>
+  </a>`;
+
   function home() {
     const done = chs.filter(c => store.get('best:' + c.id)).length;
     view.innerHTML = `
@@ -28,7 +40,7 @@
       <p>Every chapter of your coursebook has its own page: a clear explanation, real-life examples, a cartoon, an endless quiz you can stop whenever you like, YouTube tutorials, experiments and a story from physics history.</p>
       <div class="chips"><span>${chs.length} topics</span><span>${SECTIONS.length} big sections</span><span>${done ? done + ' topics practised' : 'Unlimited practice'}</span></div>
       <button class="cta" data-go="${store.get('last') || chs[0].id}">${store.get('last') ? 'Continue: ' + esc(byId[store.get('last')]?.title || '') : 'Start with Kinematics'}</button>
-    </div><div>${heroArt()}</div></div></section>
+    </div><div>${heroArt()}${tgCard()}</div></div></section>
     ${order.map(sid => {
       const s = secOf(sid); const list = chs.filter(c => c.sec === sid); if (!list.length) return '';
       return `<section class="sec"><div class="wrap"><h2><b style="background:${s.col}"></b>${esc(s.name)}</h2><p>${esc(s.blurb)}</p>
