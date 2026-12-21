@@ -120,6 +120,8 @@
     </div></article>`;
     document.title = k + ' ' + title + ' · Physics Lab';
     document.getElementById('rdbtn').onclick = () => Reader.show(k);
+    Reader.prep();
+    { const b = document.getElementById('rdbtn'); const w = () => Reader.warm(k); b.addEventListener('pointerenter', w, { once: true }); b.addEventListener('focus', w, { once: true }); b.addEventListener('touchstart', w, { once: true, passive: true }); }
     if (Reader.isOpen()) Reader.show(k);
     const cb = document.getElementById('lchkb'); if (cb) cb.onclick = () => { document.getElementById('lchka').hidden = false; cb.hidden = true; };
     document.getElementById('ldone').onclick = e => { const v = !store.get('done:' + k); store.set('done:' + k, v || null); e.target.textContent = v ? '✓ Learnt — undo' : 'Mark this lesson as learnt'; document.querySelector('.lprog .on')?.classList.toggle('done', v); };
